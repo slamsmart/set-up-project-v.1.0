@@ -29,9 +29,41 @@ Dengan 3 file ini, AI agent jadi:
 | `SYSTEM_MAP.md` | 🗺️ **Peta Wilayah** | Arsitektur project, lokasi file, alur runtime |
 | `mcp.json` | 🛠️ **Panel Instrumen** | Daftar MCP tools yang bisa dipakai agent |
 
+## 🎁 Bonus: Token Efficiency Tools
+
+| Tool | Layer | Repo |
+|------|-------|------|
+| **Lean-Ctx** | Input (cara baca) | https://github.com/slamsmart/lean-ctx |
+| **Caveman** | Output (cara respons) | https://github.com/slamsmart/caveman |
+
+Install via `git clone <repo-url>` di root project.
+
 ---
 
 ## 🚀 Cara Setup (3 Langkah)
+
+### Langkah 0: Install Token Efficiency Tools (Opsional tapi Direkomendasikan)
+
+Untuk hemat token signifikan (~80%+ saving), install 2 tools ini di root project:
+
+```bash
+# Lean-Ctx (Input Layer) - hemat token saat baca file
+git clone https://github.com/slamsmart/lean-ctx
+
+# Caveman (Output Layer) - hemat token saat respons AI
+git clone https://github.com/slamsmart/caveman
+```
+
+| Tool | Repo | Fungsi |
+|------|------|--------|
+| **Lean-Ctx** | https://github.com/slamsmart/lean-ctx | Replace native Read/Grep/Shell dengan versi compressed |
+| **Caveman** | https://github.com/slamsmart/caveman | Cut output tokens ~75% dengan telegraphic style |
+
+Kombinasi keduanya: **input compression + output compression = ~80-90% token saving**
+
+Setelah clone, ikuti instruksi install di README masing-masing repo.
+
+---
 
 ### Langkah 1: Buat AGENTS.md
 
@@ -153,6 +185,8 @@ your-project/
 ├── AGENTS.md              ← SOP Agent
 ├── SYSTEM_MAP.md          ← Peta Arsitektur
 ├── mcp.json               ← MCP Tools Config
+├── lean-ctx/              ← (opsional) Input compression tools
+├── caveman/               ← (opsional) Output compression tools
 ├── README.md              ← Project README (existing)
 └── ... (project files)
 ```
