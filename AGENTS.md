@@ -182,6 +182,41 @@ Rules:
 Goal: tools reduce context load and improve evidence quality.
 They should not create noise.
 
+### Tool Stack (Default)
+
+This project uses a layered tool stack for token efficiency:
+
+#### Input Layer: lean-ctx
+Use lean-ctx tools instead of native equivalents:
+- `ctx_read(path, mode)` instead of native `Read` / `cat` / `head` / `tail`
+- `ctx_search(pattern, path)` instead of native `Grep` / `rg`
+- `ctx_shell(command)` instead of native `Shell` / `bash`
+- `ctx_tree(path, depth)` instead of native `ls` / `find`
+- `ctx_edit(path, old, new)` when native Edit requires Read and Read unavailable
+
+Mode selection for `ctx_read`:
+- Editing the file → `full` first, then `diff` for re-reads
+- Need API surface only → `map` or `signatures`
+- Large file, context only → `entropy` or `aggressive`
+- Specific lines → `lines:N-M`
+- Active task set → `task`
+- Unsure → `auto`
+
+Anti-pattern: NEVER use `full` for files you won't edit — use `map` or `signatures`.
+
+Proactive use:
+- `ctx_overview(task)` at session start
+- `ctx_compress` when context grows large
+
+Fallback only if lean-ctx unavailable: use native equivalents.
+
+#### Output Layer: caveman
+- Telegraphic response style by default (cuts ~75% output tokens)
+- Skip filler words, greetings, meta commentary
+- Maintain full technical accuracy
+- Levels: `lite` (drop filler) / `full` (default) / `ultra` (telegraphic) / `wenyan` (classical Chinese)
+- Switch to formal style only for proposals, docs, or user-facing presentation
+
 ### Use Tools When
 - reading real files is necessary
 - runtime evidence matters
